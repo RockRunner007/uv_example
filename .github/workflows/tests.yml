@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: python:3.12
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the locked packages
+        run: |
+          python -m pip install --only-binary :all: uv
+          uv sync --locked
+      - name: Check formatting and types
+        run: |
+          uv run ruff format --check .
+          uv run mypy src/example --strict
+      - name: Start the command line tool
+        run: uv run example-cli --help
