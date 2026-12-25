@@ -17,11 +17,11 @@ jobs:
       - uses: actions/checkout@v7
       - name: Install the locked packages
         run: |
-          python -m pip install --only-binary :all: uv
-          uv sync --locked
+          python -m pip install --only-binary :all: uv==0.14.0  # NOSONAR: exact version, only used in this test
+          uv sync --locked  # NOSONAR: has to build this project itself
       - name: Check formatting and types
         run: |
-          uv run ruff format --check .
-          uv run mypy src/example --strict
+          .venv/bin/ruff format --check .
+          .venv/bin/mypy src/example --strict
       - name: Start the command line tool
-        run: uv run example-cli --help
+        run: .venv/bin/example-cli --help
