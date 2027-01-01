@@ -11,7 +11,7 @@ dependencies = [
     "mypy-extensions>=1.0.0",
     "mypy>=1.10.0",
     "ruff>=0.8.4",
-    "typer>=0.15.1",
+    "typer>=0.31.0",
     "typing-extensions>=4.12.2",
 ]
 
